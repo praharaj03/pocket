@@ -41,14 +41,6 @@ import { format, isSameDay, isSameMonth, isSameYear, parseISO, startOfMonth, sub
 type Expense = { id: string; title: string; amount: number; date: string; category: string; notes?: string }
 const categories = ['Food', 'Transport', 'Shopping', 'Entertainment', 'Bills', 'Health', 'Other']
 const chartColors = ['#ff7a18', '#ffab66', '#d75d0b', '#8e3f0b', '#f7c49c', '#a48b7b']
-const seedExpenses: Expense[] = [
-  { id: '1', title: 'Apartment rent', amount: 28500, date: '2024-06-01', category: 'Bills' },
-  { id: '2', title: 'Weekend groceries', amount: 1840, date: '2024-06-12', category: 'Food' },
-  { id: '3', title: 'Uber rides', amount: 620, date: '2024-06-16', category: 'Transport' },
-  { id: '4', title: 'Movie night', amount: 950, date: '2024-06-20', category: 'Entertainment' },
-  { id: '5', title: 'New sneakers', amount: 4200, date: '2024-06-22', category: 'Shopping' },
-]
-
 const money = (value: number) => `₹${Math.round(value).toLocaleString('en-IN')}`
 const today = () => format(new Date(), 'yyyy-MM-dd')
 
@@ -65,12 +57,12 @@ export default function ExpenseTracker() {
 
   useEffect(() => {
     try {
-      const saved = window.localStorage.getItem('pocket-expenses')
-      setExpenses(saved ? JSON.parse(saved) : seedExpenses)
-    } catch { setExpenses(seedExpenses) }
+      const saved = window.localStorage.getItem('pocket-expenses-v2')
+      setExpenses(saved ? JSON.parse(saved) : [])
+    } catch { setExpenses([]) }
     setHydrated(true)
   }, [])
-  useEffect(() => { if (hydrated) window.localStorage.setItem('pocket-expenses', JSON.stringify(expenses)) }, [expenses, hydrated])
+  useEffect(() => { if (hydrated) window.localStorage.setItem('pocket-expenses-v2', JSON.stringify(expenses)) }, [expenses, hydrated])
 
   const filtered = useMemo(() => expenses.filter((expense) => {
     const matchesQuery = expense.title.toLowerCase().includes(query.toLowerCase())
