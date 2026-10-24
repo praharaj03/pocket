@@ -161,3 +161,43 @@
     @apply bg-background text-foreground;
   }
 }
+
+@media print {
+  body {
+    background: white !important;
+    color: #171717 !important;
+  }
+
+  aside,
+  header,
+  nav,
+  button,
+  input,
+  select,
+  textarea,
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    padding-left: 0 !important;
+  }
+
+  main > div {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  section,
+  [class*="bg-[#111111"] {
+    background: white !important;
+    border-color: #d4d4d4 !important;
+    color: #171717 !important;
+    break-inside: avoid;
+  }
+
+  svg {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
